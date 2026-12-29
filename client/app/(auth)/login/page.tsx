@@ -153,7 +153,7 @@
 //                       placeholder="Enter your name"
 //                       value={formData.name}
 //                       onChange={handleChange}
-//                       className="pl-11 h-12 bg-background border-border focus:border-primary transition-all text-foreground placeholder:text-muted-foreground/50"
+//                       className="pl-10 h-11"
 //                       required={isRegister}
 //                     />
 //                   </div>
@@ -194,7 +194,7 @@
 //                   placeholder="••••••••"
 //                   value={formData.password}
 //                   onChange={handleChange}
-//                   className="pl-11 pr-12 h-12 bg-background border-border focus:border-primary transition-all text-foreground placeholder:text-muted-foreground/50"
+//                   className="pl-10 pr-11 h-11"
 //                   required
 //                 />
 //                 <button
@@ -267,6 +267,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn, signUp } from "@/lib/auth-client";
+import { getSession } from "@/app/actions/mart-actions";
 import { toast } from "sonner";
 
 function LoginContent() {
@@ -286,6 +287,25 @@ function LoginContent() {
     password: ""
   });
 
+  const redirectAfterAuth = async () => {
+    try {
+      const session = await getSession();
+      const role = (session?.user as any)?.role as string | undefined;
+      const dashboardMap: Record<string, string> = {
+        VENDOR: "/dashboard/vendor",
+        DELIVERY_PARTNER: "/dashboard/delivery",
+        ADMIN: "/dashboard/admin",
+        SUPER_ADMIN: "/dashboard/super-admin",
+      };
+      const target = role && dashboardMap[role] ? dashboardMap[role] : "/";
+      router.push(target);
+      router.refresh();
+    } catch {
+      router.push("/");
+      router.refresh();
+    }
+  };
+
   useEffect(() => {
     setIsRegister(searchParams.get("mode") === "register");
   }, [searchParams]);
@@ -299,7 +319,7 @@ function LoginContent() {
     try {
       await signIn.social({
         provider,
-        callbackURL: "/"
+        callbackURL: "/auth-callback"
       });
     } catch (err: any) {
       console.error(`${provider} Auth Error:`, err);
@@ -368,21 +388,20 @@ function LoginContent() {
           email: formData.email,
           password: formData.password,
           name: formData.name,
-          callbackURL: "/"
+          callbackURL: "/auth-callback"
         });
 
         if (error) {
           toast.error(error.message || "Registration failed. Please check your details.");
         } else {
           toast.success("Welcome aboard! Your account is ready.");
-          router.push("/");
-          router.refresh();
+          await redirectAfterAuth();
         }
       } else {
         const { error } = await signIn.email({
           email: formData.email,
           password: formData.password,
-          callbackURL: "/"
+          callbackURL: "/auth-callback"
         });
 
         if (error) {
@@ -394,8 +413,7 @@ function LoginContent() {
           }
         } else {
           toast.success("Welcome back!");
-          router.push("/");
-          router.refresh();
+          await redirectAfterAuth();
         }
       }
     } catch (err: any) {
@@ -413,75 +431,47 @@ function LoginContent() {
       transition={{ duration: 0.4 }}
       className="w-full max-w-md relative z-10"
     >
-      <div className="rounded-3xl border border-border bg-card/50 backdrop-blur-2xl p-8 shadow-[0_0_50px_-12px_rgba(0,0,0,0.1)]">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6 group">
-            <div className="w-12 h-12 rounded-2xl mart-gradient-bg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-              <ShoppingBag className="w-6 h-6 text-white" />
+      <div className="rounded-2xl border border-border bg-card p-8 shadow-lg">
+        <div className="text-center mb-7">
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-6 group">
+            <div className="w-11 h-11 rounded-xl mart-gradient-bg flex items-center justify-center ring-1 ring-black/5 group-hover:-rotate-6 transition-transform">
+              <ShoppingBag className="w-[22px] h-[22px] text-white" />
             </div>
-            <span className="text-3xl font-black mart-gradient-text tracking-tighter">GREEN MART</span>
+            <span className="text-2xl font-display font-extrabold tracking-tight text-foreground">
+              Green<span className="text-primary">Mart</span>
+            </span>
           </Link>
 
-          {/* Demo Login Buttons Section - Top */}
-          <div className="mb-6 space-y-3">
-            <p className="text-xs text-muted-foreground text-center font-medium uppercase tracking-wider">
-              🧪 Demo Accounts (Auto-fill credentials)
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-xs border-border/50 hover:bg-primary/5 transition-all rounded-lg"
-                onClick={() => handleDemoLogin("customer")}
-              >
-                👤 Demo User
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-xs border-border/50 hover:bg-primary/5 transition-all rounded-lg"
-                onClick={() => handleDemoLogin("admin")}
-              >
-                👨‍💼 Demo Admin
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-xs border-border/50 hover:bg-primary/5 transition-all rounded-lg"
-                onClick={() => handleDemoLogin("vendor")}
-              >
-                🏪 Demo Vendor
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-xs border-border/50 hover:bg-primary/5 transition-all rounded-lg"
-                onClick={() => handleDemoLogin("superAdmin")}
-              >
-                👑 Demo Super Admin
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="text-xs col-span-2 border-border/50 hover:bg-primary/5 transition-all rounded-lg"
-                onClick={() => handleDemoLogin("deliveryPartner")}
-              >
-                🚚 Demo Delivery Man
-              </Button>
-            </div>
-          </div>
-
-          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">
-            {isRegister ? "Start Your Journey" : "Welcome Back"}
+          <h1 className="text-2xl font-extrabold text-foreground tracking-tight">
+            {isRegister ? "Create your account" : "Welcome back"}
           </h1>
-          <p className="text-muted-foreground mt-2 font-medium">
-            {isRegister ? "Create a premium account in seconds" : "Enter your credentials to continue"}
+          <p className="text-muted-foreground mt-1.5 text-sm">
+            {isRegister ? "Join Green Mart in a few seconds" : "Sign in to continue to your account"}
           </p>
+        </div>
+
+        {/* Demo accounts */}
+        <div className="mb-6 rounded-xl border border-border bg-muted/40 p-3">
+          <p className="text-[11px] text-muted-foreground text-center font-semibold uppercase tracking-wider mb-2.5">
+            Demo accounts — auto-fills credentials
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <Button type="button" variant="outline" size="sm" className="text-xs bg-card" onClick={() => handleDemoLogin("customer")}>
+              Customer
+            </Button>
+            <Button type="button" variant="outline" size="sm" className="text-xs bg-card" onClick={() => handleDemoLogin("admin")}>
+              Admin
+            </Button>
+            <Button type="button" variant="outline" size="sm" className="text-xs bg-card" onClick={() => handleDemoLogin("vendor")}>
+              Vendor
+            </Button>
+            <Button type="button" variant="outline" size="sm" className="text-xs bg-card" onClick={() => handleDemoLogin("superAdmin")}>
+              Super Admin
+            </Button>
+            <Button type="button" variant="outline" size="sm" className="text-xs col-span-2 bg-card" onClick={() => handleDemoLogin("deliveryPartner")}>
+              Delivery Partner
+            </Button>
+          </div>
         </div>
 
         <form onSubmit={handleCredentialsAuth} className="space-y-5">
@@ -501,7 +491,7 @@ function LoginContent() {
                     placeholder="Enter your name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="pl-11 h-12 bg-background border-border focus:border-primary transition-all text-foreground placeholder:text-muted-foreground/50"
+                    className="pl-10 h-11"
                     required={isRegister}
                   />
                 </div>
@@ -542,7 +532,7 @@ function LoginContent() {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={handleChange}
-                className="pl-11 pr-12 h-12 bg-background border-border focus:border-primary transition-all text-foreground placeholder:text-muted-foreground/50"
+                className="pl-10 pr-11 h-11"
                 required
               />
               <button
@@ -558,15 +548,16 @@ function LoginContent() {
           <Button
             type="submit"
             variant="gradient"
-            className="w-full h-14 text-lg font-bold shadow-xl shadow-primary/20 active:scale-95 transition-transform"
+            size="lg"
+            className="w-full"
             disabled={loading}
           >
             {loading ? (
-              <Loader2 className="w-6 h-6 animate-spin" />
+              <Loader2 className="w-5 h-5 animate-spin" />
             ) : (
               <>
-                {isRegister ? "Create Premium Account" : "Sign In to Green Mart"}
-                <ArrowRight className="w-5 h-5 ml-2" />
+                {isRegister ? "Create account" : "Sign in"}
+                <ArrowRight className="w-4 h-4 ml-1.5" />
               </>
             )}
           </Button>
@@ -580,11 +571,12 @@ function LoginContent() {
         </div>
 
         {/* Social Login Buttons */}
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <Button
             type="button"
             variant="outline"
-            className="w-full h-12 border-border/50 hover:bg-muted/50 transition-all rounded-xl font-semibold flex items-center justify-center gap-2"
+            size="lg"
+            className="w-full font-semibold gap-2"
             onClick={() => handleSocialAuth("github")}
             disabled={socialLoading !== null}
           >
@@ -593,15 +585,16 @@ function LoginContent() {
             ) : (
               <>
                 <Github className="w-5 h-5" />
-                Sign in with GitHub
+                Continue with GitHub
               </>
             )}
           </Button>
-          
+
           <Button
             type="button"
             variant="outline"
-            className="w-full h-12 border-border/50 hover:bg-muted/50 transition-all rounded-xl font-semibold flex items-center justify-center gap-2"
+            size="lg"
+            className="w-full font-semibold gap-2"
             onClick={() => handleSocialAuth("google")}
             disabled={socialLoading !== null}
           >
@@ -610,7 +603,7 @@ function LoginContent() {
             ) : (
               <>
                 <Chrome className="w-5 h-5" />
-                Sign in with Google
+                Continue with Google
               </>
             )}
           </Button>
@@ -622,9 +615,9 @@ function LoginContent() {
             className="text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center gap-1 mx-auto font-medium"
           >
             {isRegister ? (
-              <>Already have an account? <span className="text-primary font-bold">Sign In</span></>
+              <>Already have an account? <span className="text-primary font-bold">Sign in</span></>
             ) : (
-              <>New to GREEN MART? <span className="text-primary font-bold">Create Account</span></>
+              <>New to Green Mart? <span className="text-primary font-bold">Create account</span></>
             )}
           </button>
         </div>
@@ -635,13 +628,15 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-20 relative bg-background">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-emerald-600/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: "1s" }} />
-      </div>
-
-      <Suspense fallback={<Loader2 className="w-10 h-10 animate-spin text-primary" />}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-20 relative bg-muted/30">
+      <div
+        className="absolute inset-0 pointer-events-none opacity-60 dark:opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.57 0.132 158 / 0.10), transparent 70%)",
+        }}
+      />
+      <Suspense fallback={<Loader2 className="w-8 h-8 animate-spin text-primary" />}>
         <LoginContent />
       </Suspense>
     </div>

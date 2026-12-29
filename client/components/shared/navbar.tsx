@@ -36,8 +36,11 @@ export function Navbar() {
 
   React.useEffect(() => setMobileOpen(false), [pathname]);
 
+  const role = (session?.user as Record<string, unknown> | undefined)?.role as string | undefined;
+  const homeHref = role && role !== "CUSTOMER" ? "/?view=home" : "/";
+
   const navLinks = [
-    { href: "/", label: "Home" },
+    { href: homeHref, label: "Home" },
     { href: "/shop", label: "Shop" },
     { href: "/blog", label: "Blog" },
     { href: "/faq", label: "FAQ" },
@@ -46,7 +49,6 @@ export function Navbar() {
 
   const getDashboardPath = () => {
     if (!session?.user) return "/dashboard";
-    const role = (session.user as Record<string, unknown>).role as string;
     const roleMap: Record<string, string> = {
       CUSTOMER: "/dashboard/customer",
       VENDOR: "/dashboard/vendor",
@@ -54,7 +56,7 @@ export function Navbar() {
       ADMIN: "/dashboard/admin",
       SUPER_ADMIN: "/dashboard/super-admin",
     };
-    return roleMap[role] || "/dashboard/customer";
+    return roleMap[role || ""] || "/dashboard/customer";
   };
 
   return (
@@ -63,42 +65,44 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
         scrolled
-          ? "mart-glass-strong shadow-lg"
-          : "bg-background/80 backdrop-blur-md border-b border-border/50"
+          ? "bg-background/85 backdrop-blur-lg border-border shadow-sm"
+          : "bg-background/70 backdrop-blur-md border-transparent"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <motion.div
-              whileHover={{ rotate: 15, scale: 1.1 }}
-              className="w-9 h-9 rounded-lg mart-gradient-bg flex items-center justify-center shadow-lg"
-            >
-              <ShoppingBag className="w-5 h-5 text-white" />
-            </motion.div>
-            <span className="text-xl font-bold mart-gradient-text">
-              Green Mart
+          <Link href={homeHref} className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-xl mart-gradient-bg flex items-center justify-center shadow-sm ring-1 ring-black/5 transition-transform group-hover:-rotate-6">
+              <ShoppingBag className="w-[18px] h-[18px] text-white" />
+            </div>
+            <span className="text-lg font-display font-extrabold tracking-tight text-foreground">
+              Green<span className="text-primary">Mart</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-0.5">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <motion.span
-                  whileHover={{ scale: 1.05 }}
-                  className={cn(
-                    "px-4 py-2 rounded-lg text-sm font-medium transition-colors",
-                    pathname === link.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  )}
-                >
-                  {link.label}
-                </motion.span>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors",
+                  pathname === link.href
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-accent"
+                )}
+              >
+                {link.label}
+                {pathname === link.href && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-primary"
+                  />
+                )}
               </Link>
             ))}
           </div>

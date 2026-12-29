@@ -80,11 +80,11 @@ export function DashboardSidebar() {
   const links = roleLinks[userRole] || roleLinks.CUSTOMER;
 
   const roleBadge: Record<string, { label: string; color: string }> = {
-    CUSTOMER: { label: "Customer", color: "bg-blue-500" },
-    VENDOR: { label: "Vendor", color: "bg-purple-500" },
-    DELIVERY_PARTNER: { label: "Delivery", color: "bg-emerald-500" },
-    ADMIN: { label: "Admin", color: "bg-amber-500" },
-    SUPER_ADMIN: { label: "Super Admin", color: "bg-red-500" },
+    CUSTOMER: { label: "Customer", color: "bg-blue-500/12 text-blue-600 dark:text-blue-400" },
+    VENDOR: { label: "Vendor", color: "bg-violet-500/12 text-violet-600 dark:text-violet-400" },
+    DELIVERY_PARTNER: { label: "Delivery", color: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400" },
+    ADMIN: { label: "Admin", color: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
+    SUPER_ADMIN: { label: "Super Admin", color: "bg-rose-500/12 text-rose-600 dark:text-rose-400" },
   };
 
   const badge = roleBadge[userRole] || roleBadge.CUSTOMER;
@@ -92,18 +92,18 @@ export function DashboardSidebar() {
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-border">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg mart-gradient-bg flex items-center justify-center flex-shrink-0">
+      <div className="flex items-center justify-between p-4 border-b border-sidebar-border">
+        <Link href="/?view=home" className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg mart-gradient-bg flex items-center justify-center flex-shrink-0 ring-1 ring-black/5">
             <Store className="w-4 h-4 text-white" />
           </div>
           {!collapsed && (
             <motion.span
               initial={{ opacity: 0, width: 0 }}
               animate={{ opacity: 1, width: "auto" }}
-              className="font-bold mart-gradient-text text-lg whitespace-nowrap"
+              className="font-display font-extrabold text-foreground text-base tracking-tight whitespace-nowrap"
             >
-              Green Mart
+              Green<span className="text-primary">Mart</span>
             </motion.span>
           )}
         </Link>
@@ -122,16 +122,16 @@ export function DashboardSidebar() {
 
       {/* User info */}
       {!collapsed && (
-        <div className="p-4 border-b border-border">
+        <div className="p-4 border-b border-sidebar-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full mart-gradient-bg flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+            <div className="w-10 h-10 rounded-xl mart-gradient-bg flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ring-1 ring-black/5">
               {session?.user?.name?.[0]?.toUpperCase() || "U"}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium truncate">{session?.user?.name || "User"}</p>
+              <p className="text-sm font-semibold truncate">{session?.user?.name || "User"}</p>
               <span
                 className={cn(
-                  "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-white",
+                  "mt-0.5 inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold",
                   badge.color
                 )}
               >
@@ -151,10 +151,10 @@ export function DashboardSidebar() {
             <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)}>
               <div
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative",
+                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200 relative",
                   isActive
-                    ? "bg-primary/10 text-primary shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-muted-foreground font-medium hover:text-foreground hover:bg-accent"
                 )}
               >
                 <Icon className={cn("w-5 h-5 flex-shrink-0", isActive && "text-primary")} />
@@ -172,7 +172,17 @@ export function DashboardSidebar() {
       </nav>
 
       {/* Bottom */}
-      <div className="p-3 border-t border-border space-y-1">
+      <div className="p-3 border-t border-sidebar-border space-y-1">
+        <Link
+          href="/?view=home"
+          className={cn(
+            "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors",
+            collapsed && "justify-center"
+          )}
+        >
+          <Store className="w-5 h-5 flex-shrink-0" />
+          {!collapsed && <span>Back to store</span>}
+        </Link>
         <div className={cn("px-3 py-1", collapsed && "flex justify-center")}>
           <ThemeToggle />
         </div>
@@ -195,7 +205,7 @@ export function DashboardSidebar() {
       {/* Mobile toggle */}
       <button
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-background border border-border shadow-md"
+        className="lg:hidden fixed top-3 left-4 z-50 p-2 rounded-lg bg-card border border-border shadow-sm"
       >
         <Menu className="w-5 h-5" />
       </button>
@@ -221,7 +231,7 @@ export function DashboardSidebar() {
             animate={{ x: 0 }}
             exit={{ x: -280 }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed top-0 left-0 z-50 h-full w-[280px] bg-background border-r border-border shadow-2xl lg:hidden"
+            className="fixed top-0 left-0 z-50 h-full w-[280px] bg-sidebar border-r border-sidebar-border shadow-xl lg:hidden"
           >
             <SidebarContent />
           </motion.aside>
@@ -232,7 +242,7 @@ export function DashboardSidebar() {
       <motion.aside
         animate={{ width: collapsed ? 72 : 280 }}
         transition={{ duration: 0.2 }}
-        className="hidden lg:block fixed top-0 left-0 h-full bg-background border-r border-border z-30"
+        className="hidden lg:block fixed top-0 left-0 h-full bg-sidebar border-r border-sidebar-border z-30"
       >
         <SidebarContent />
       </motion.aside>

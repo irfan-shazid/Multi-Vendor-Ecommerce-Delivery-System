@@ -2,13 +2,24 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:5000/api";
 
+function getDashboardPath(role?: string) {
+  const map: Record<string, string> = {
+    VENDOR: "/dashboard/vendor",
+    DELIVERY_PARTNER: "/dashboard/delivery",
+    ADMIN: "/dashboard/admin",
+    SUPER_ADMIN: "/dashboard/super-admin",
+    CUSTOMER: "/dashboard/customer",
+  };
+  return map[role || ""] || "/dashboard/customer";
+}
+
 export default async function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
+  const { pathname, searchParams } = request.nextUrl;
 
   // Skip middleware for static assets and public files
   if (
-    pathname.startsWith("/_next") || 
-    pathname.startsWith("/api") || 
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/api") ||
     pathname.startsWith("/public") ||
     pathname.includes(".")
   ) {
@@ -30,7 +41,6 @@ export default async function middleware(request: NextRequest) {
 
   // 1. If not logged in and trying to access protected routes, redirect to login
   if (!session) {
-    // Protected routes: dashboards, profile, checkout, and product details
     const isDashboard = pathname.startsWith("/dashboard");
     const isProfile = pathname.startsWith("/profile");
     const isCheckout = pathname.startsWith("/checkout");
@@ -42,27 +52,30 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Role-based protection for dashboards
-  const role = session.role;
+  const role = session.role as string;
 
-  // Protect Admin Dashboard
+  // 2. Logged-in non-customer users go to dashboard by default.
+  // Allow explicit home access via ?view=home so they can still visit the store.
+  if (pathname === "/" && role && role !== "CUSTOMER" && searchParams.get("view") !== "home") {
+    return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
+  }
+
+  // 3. Role-based protection for dashboards
   if (pathname.startsWith("/dashboard/admin") || pathname.startsWith("/dashboard/super-admin")) {
     if (role !== "ADMIN" && role !== "SUPER_ADMIN") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
     }
   }
 
-  // Protect Vendor Dashboard
   if (pathname.startsWith("/dashboard/vendor")) {
     if (role !== "VENDOR") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
     }
   }
 
-  // Protect Delivery Dashboard
   if (pathname.startsWith("/dashboard/delivery")) {
     if (role !== "DELIVERY_PARTNER") {
-      return NextResponse.redirect(new URL("/dashboard", request.url));
+      return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
     }
   }
 
@@ -70,5 +83,5 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/profile/:path*", "/checkout/:path*", "/shop/:path*"],
+  matcher: ["/", "/dashboard/:path*", "/profile/:path*", "/checkout/:path*", "/shop/:path*"],
 };
