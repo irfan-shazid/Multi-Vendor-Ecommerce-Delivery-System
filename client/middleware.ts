@@ -52,7 +52,7 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const role = session.role as string;
+  const role = (session?.role || session?.user?.role) as string | undefined;
 
   // 2. Logged-in non-customer users go to dashboard by default.
   // Allow explicit home access via ?view=home so they can still visit the store.
@@ -77,6 +77,11 @@ export default async function middleware(request: NextRequest) {
     if (role !== "DELIVERY_PARTNER") {
       return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
     }
+  }
+
+  // If a non-customer lands on the customer dashboard, send them to their own.
+  if (pathname.startsWith("/dashboard/customer") && role && role !== "CUSTOMER") {
+    return NextResponse.redirect(new URL(getDashboardPath(role), request.url));
   }
 
   return NextResponse.next();

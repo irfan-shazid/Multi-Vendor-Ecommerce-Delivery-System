@@ -267,7 +267,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { signIn, signUp } from "@/lib/auth-client";
-import { getSession } from "@/app/actions/mart-actions";
 import { toast } from "sonner";
 
 function LoginContent() {
@@ -288,22 +287,8 @@ function LoginContent() {
   });
 
   const redirectAfterAuth = async () => {
-    try {
-      const session = await getSession();
-      const role = (session?.user as any)?.role as string | undefined;
-      const dashboardMap: Record<string, string> = {
-        VENDOR: "/dashboard/vendor",
-        DELIVERY_PARTNER: "/dashboard/delivery",
-        ADMIN: "/dashboard/admin",
-        SUPER_ADMIN: "/dashboard/super-admin",
-      };
-      const target = role && dashboardMap[role] ? dashboardMap[role] : "/";
-      router.push(target);
-      router.refresh();
-    } catch {
-      router.push("/");
-      router.refresh();
-    }
+    // Use server-side callback route so role is resolved from the real session cookie.
+    window.location.href = "/auth-callback";
   };
 
   useEffect(() => {
