@@ -4,88 +4,108 @@
 
 @layer base {
   :root {
-    /* Clean Light Gray Background (#f9fafb) 
-    /* --background: oklch(0.985 0.002 240); */
-    --background: oklch(0.97 0.04 145);
-    --foreground: oklch(0.145 0.005 240);
-    
-    /* Pure White or very light gray for cards */
+    /* ─── Surfaces ─────────────────────────────────────────────
+       Warm, near-white paper — no muddy green tint on the page. */
+    --background: oklch(0.991 0.004 120);
+    --foreground: oklch(0.23 0.018 155);
+
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0.005 240);
-    
+    --card-foreground: oklch(0.23 0.018 155);
+
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0.005 240);
-    
-    /* Brand Primary Green - Maintaining the "Green Mart" identity */
-    --primary: oklch(0.55 0.18 160);
-    --primary-foreground: oklch(0.985 0 0);
-    
-    --secondary: oklch(0.96 0.005 240);
-    --secondary-foreground: oklch(0.205 0.005 240);
-    
-    --muted: oklch(0.96 0.005 240);
-    --muted-foreground: oklch(0.45 0.01 240);
-    
-    --accent: oklch(0.94 0.01 240);
-    --accent-foreground: oklch(0.205 0.005 240);
-    
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.985 0 0);
-    
-    --border: oklch(0.91 0.01 240);
-    --input: oklch(0.91 0.01 240);
-    --ring: oklch(0.55 0.18 160);
-    
-    --radius: 0.625rem;
-    
-    --sidebar: oklch(0.98 0.005 240);
-    --sidebar-foreground: oklch(0.145 0.005 240);
-    --sidebar-primary: oklch(0.55 0.18 160);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.96 0.005 240);
-    --sidebar-accent-foreground: oklch(0.205 0.005 240);
-    --sidebar-border: oklch(0.91 0.01 240);
-    --sidebar-ring: oklch(0.55 0.18 160);
+    --popover-foreground: oklch(0.23 0.018 155);
+
+    /* ─── Brand ────────────────────────────────────────────────
+       One confident, grocery-fresh green. Not neon. */
+    --primary: oklch(0.57 0.132 158);
+    --primary-foreground: oklch(0.99 0.01 150);
+
+    --secondary: oklch(0.965 0.006 150);
+    --secondary-foreground: oklch(0.28 0.02 155);
+
+    --muted: oklch(0.965 0.005 150);
+    --muted-foreground: oklch(0.505 0.02 150);
+
+    --accent: oklch(0.955 0.012 150);
+    --accent-foreground: oklch(0.28 0.02 155);
+
+    /* Warm honey — used for highlights, ratings, offers. */
+    --highlight: oklch(0.79 0.14 76);
+    --highlight-foreground: oklch(0.29 0.06 70);
+
+    --destructive: oklch(0.585 0.22 25);
+    --destructive-foreground: oklch(0.99 0 0);
+
+    --border: oklch(0.9 0.008 150);
+    --input: oklch(0.9 0.008 150);
+    --ring: oklch(0.57 0.132 158);
+
+    --radius: 0.75rem;
+
+    /* ─── Elevation ───────────────────────────────────────────
+       Layered, neutral, restrained. No coloured glows. */
+    --shadow-xs: 0 1px 2px 0 oklch(0.2 0.02 155 / 0.05);
+    --shadow-sm: 0 1px 2px -1px oklch(0.2 0.02 155 / 0.08), 0 1px 3px 0 oklch(0.2 0.02 155 / 0.06);
+    --shadow-md: 0 2px 6px -2px oklch(0.2 0.02 155 / 0.08), 0 6px 16px -4px oklch(0.2 0.02 155 / 0.1);
+    --shadow-lg: 0 4px 12px -4px oklch(0.2 0.02 155 / 0.1), 0 16px 36px -8px oklch(0.2 0.02 155 / 0.14);
+    --shadow-xl: 0 8px 24px -6px oklch(0.2 0.02 155 / 0.12), 0 28px 60px -12px oklch(0.2 0.02 155 / 0.18);
+
+    --sidebar: oklch(0.985 0.004 150);
+    --sidebar-foreground: oklch(0.23 0.018 155);
+    --sidebar-primary: oklch(0.57 0.132 158);
+    --sidebar-primary-foreground: oklch(0.99 0.01 150);
+    --sidebar-accent: oklch(0.955 0.012 150);
+    --sidebar-accent-foreground: oklch(0.28 0.02 155);
+    --sidebar-border: oklch(0.9 0.008 150);
+    --sidebar-ring: oklch(0.57 0.132 158);
   }
 
   .dark {
-    /* Deep Gray for Dark Mode */
-    --background: oklch(0.12 0.01 240);
-    --foreground: oklch(0.985 0.002 240);
-    
-    --card: oklch(0.15 0.01 240);
-    --card-foreground: oklch(0.985 0.002 240);
-    
-    --popover: oklch(0.15 0.01 240);
-    --popover-foreground: oklch(0.985 0.002 240);
-    
-    --primary: oklch(0.65 0.15 160);
-    --primary-foreground: oklch(0.12 0.01 240);
-    
-    --secondary: oklch(0.22 0.01 240);
-    --secondary-foreground: oklch(0.985 0.002 240);
-    
-    --muted: oklch(0.2 0.01 240);
-    --muted-foreground: oklch(0.7 0.01 240);
-    
-    --accent: oklch(0.22 0.01 240);
-    --accent-foreground: oklch(0.985 0.002 240);
-    
-    --destructive: oklch(0.704 0.191 22.216);
-    --destructive-foreground: oklch(0.985 0 0);
-    
-    --border: oklch(0.22 0.01 240 / 30%);
-    --input: oklch(0.22 0.01 240 / 40%);
-    --ring: oklch(0.65 0.15 160);
-    
-    --sidebar: oklch(0.15 0.01 240);
-    --sidebar-foreground: oklch(0.985 0.002 240);
-    --sidebar-primary: oklch(0.65 0.15 160);
-    --sidebar-primary-foreground: oklch(0.12 0.01 240);
-    --sidebar-accent: oklch(0.22 0.01 240);
-    --sidebar-accent-foreground: oklch(0.985 0.002 240);
-    --sidebar-border: oklch(0.22 0.01 240 / 30%);
-    --sidebar-ring: oklch(0.65 0.15 160);
+    --background: oklch(0.17 0.01 160);
+    --foreground: oklch(0.955 0.006 150);
+
+    --card: oklch(0.205 0.011 160);
+    --card-foreground: oklch(0.955 0.006 150);
+
+    --popover: oklch(0.205 0.011 160);
+    --popover-foreground: oklch(0.955 0.006 150);
+
+    --primary: oklch(0.72 0.14 160);
+    --primary-foreground: oklch(0.18 0.03 160);
+
+    --secondary: oklch(0.26 0.012 160);
+    --secondary-foreground: oklch(0.955 0.006 150);
+
+    --muted: oklch(0.255 0.012 160);
+    --muted-foreground: oklch(0.7 0.014 150);
+
+    --accent: oklch(0.28 0.014 160);
+    --accent-foreground: oklch(0.955 0.006 150);
+
+    --highlight: oklch(0.82 0.13 78);
+    --highlight-foreground: oklch(0.24 0.05 70);
+
+    --destructive: oklch(0.68 0.19 22);
+    --destructive-foreground: oklch(0.98 0 0);
+
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.72 0.14 160);
+
+    --shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 2px -1px oklch(0 0 0 / 0.4), 0 1px 3px 0 oklch(0 0 0 / 0.3);
+    --shadow-md: 0 2px 6px -2px oklch(0 0 0 / 0.4), 0 6px 16px -4px oklch(0 0 0 / 0.45);
+    --shadow-lg: 0 4px 12px -4px oklch(0 0 0 / 0.45), 0 16px 36px -8px oklch(0 0 0 / 0.55);
+    --shadow-xl: 0 8px 24px -6px oklch(0 0 0 / 0.5), 0 28px 60px -12px oklch(0 0 0 / 0.6);
+
+    --sidebar: oklch(0.19 0.011 160);
+    --sidebar-foreground: oklch(0.955 0.006 150);
+    --sidebar-primary: oklch(0.72 0.14 160);
+    --sidebar-primary-foreground: oklch(0.18 0.03 160);
+    --sidebar-accent: oklch(0.28 0.014 160);
+    --sidebar-accent-foreground: oklch(0.955 0.006 150);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-ring: oklch(0.72 0.14 160);
   }
 
   * {
@@ -94,36 +114,81 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
   }
 
   html {
     @apply scroll-smooth;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    @apply tracking-tight;
+    font-weight: 700;
+  }
+
+  ::selection {
+    background: oklch(0.57 0.132 158 / 0.22);
   }
 }
 
 @layer components {
+  /* Restrained "card" surface — kept the class name so every existing
+     usage picks up the calmer treatment automatically. */
   .mart-glass {
-    @apply backdrop-blur-xl bg-white/10 dark:bg-white/5 border border-white/20 dark:border-white/10 shadow-xl;
+    background-color: color-mix(in oklab, var(--card) 82%, transparent);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
   }
   .mart-glass-strong {
-    @apply backdrop-blur-2xl bg-white/80 dark:bg-gray-900/80 border border-white/30 dark:border-gray-700/50 shadow-2xl;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-md);
   }
+
+  /* Tight, tonal brand gradient — reads as "designed", not as a rainbow. */
   .mart-gradient-text {
-    @apply bg-gradient-to-r from-green-500 via-emerald-500 to-lime-500 bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, oklch(0.55 0.13 160), oklch(0.55 0.1 195));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .mart-gradient-text {
+    background-image: linear-gradient(135deg, oklch(0.82 0.13 162), oklch(0.82 0.1 200));
   }
   .mart-gradient-bg {
-    @apply bg-gradient-to-br from-green-600 via-emerald-600 to-lime-600;
+    background-image: linear-gradient(135deg, oklch(0.62 0.13 158), oklch(0.5 0.12 160));
   }
+  .dark .mart-gradient-bg {
+    background-image: linear-gradient(135deg, oklch(0.7 0.14 160), oklch(0.56 0.13 162));
+  }
+
   .mart-card-shine {
-    @apply relative overflow-hidden;
+    position: relative;
+    overflow: hidden;
   }
   .mart-card-shine::before {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full;
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.06),
+      transparent
+    );
     animation: shimmer 3s infinite;
   }
+
+  .shadow-elev-sm { box-shadow: var(--shadow-sm); }
+  .shadow-elev-md { box-shadow: var(--shadow-md); }
+  .shadow-elev-lg { box-shadow: var(--shadow-lg); }
 }
 
 @layer utilities {
@@ -137,7 +202,7 @@
     @apply bg-transparent;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-gray-400/50 dark:bg-gray-600/50 rounded-full;
+    @apply bg-border rounded-full;
   }
 }
 

@@ -2,9 +2,10 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// ─── Glass Card ──────────────────────────────────────────────────────────────
+// ─── Surface Card ────────────────────────────────────────────────────────────
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -16,18 +17,16 @@ interface GlassCardProps {
 export function GlassCard({ children, className, delay = 0, hover = true }: GlassCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
-      whileHover={hover ? { y: -4, scale: 1.01 } : undefined}
+      transition={{ duration: 0.45, delay, ease: "easeOut" }}
+      whileHover={hover ? { y: -3 } : undefined}
       className={cn(
-        "relative rounded-2xl border border-white/20 dark:border-white/10",
-        "bg-white/60 dark:bg-white/5 backdrop-blur-xl",
-        "shadow-lg hover:shadow-xl transition-shadow duration-300",
+        "relative rounded-xl border border-border bg-card",
+        "shadow-sm hover:shadow-md transition-shadow duration-300",
         className
       )}
     >
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-transparent pointer-events-none" />
       <div className="relative z-10">{children}</div>
     </motion.div>
   );
@@ -49,15 +48,15 @@ export function BentoGrid({ children, className, columns = 4 }: BentoGridProps) 
   };
 
   return (
-    <div className={cn("grid grid-cols-1 gap-6", colsClass[columns], className)}>
+    <div className={cn("grid grid-cols-1 gap-5", colsClass[columns], className)}>
       {React.Children.map(children, (child, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: 0.4,
-            delay: index * 0.08,
+            delay: index * 0.06,
             ease: "easeOut",
           }}
         >
@@ -85,21 +84,23 @@ export function BentoCard({
   icon,
   trend,
   className,
-  gradient = "from-blue-500/10 to-purple-500/10",
+  gradient = "from-primary/10 to-primary/5",
 }: BentoCardProps) {
   return (
-    <GlassCard className={cn("p-6", className)}>
-      <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${gradient} opacity-50`} />
+    <GlassCard className={cn("p-5", className)}>
+      <div
+        className={`absolute inset-x-0 top-0 h-px rounded-t-xl bg-gradient-to-r ${gradient} opacity-80`}
+      />
       <div className="relative z-10">
-        <div className="flex items-start justify-between">
-          <div className="space-y-2">
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1.5">
             <p className="text-sm text-muted-foreground font-medium">{title}</p>
-            <p className="text-3xl font-bold tracking-tight">{value}</p>
+            <p className="text-2xl font-bold tracking-tight tabular-nums">{value}</p>
             {trend && (
               <p
                 className={cn(
-                  "text-sm font-medium flex items-center gap-1",
-                  trend.direction === "up" ? "text-emerald-500" : "text-red-500"
+                  "text-xs font-semibold flex items-center gap-1",
+                  trend.direction === "up" ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"
                 )}
               >
                 {trend.direction === "up" ? "↑" : "↓"} {trend.value}%
@@ -107,7 +108,7 @@ export function BentoCard({
               </p>
             )}
           </div>
-          <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 text-primary">
+          <div className="p-2.5 rounded-xl bg-primary/10 text-primary ring-1 ring-primary/10">
             {icon}
           </div>
         </div>
@@ -133,8 +134,8 @@ export function TiltCard({ children, className }: TiltCardProps) {
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    setRotateX(((y - centerY) / centerY) * 8);
-    setRotateY(((centerX - x) / centerX) * 8);
+    setRotateX(((y - centerY) / centerY) * 3.5);
+    setRotateY(((centerX - x) / centerX) * 3.5);
   };
 
   const handleMouseLeave = () => {
@@ -178,7 +179,7 @@ export function AnimatedTimeline({ items }: AnimatedTimelineProps) {
       {items.map((item, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4, delay: index * 0.1 }}
           className="flex gap-4"
@@ -189,13 +190,13 @@ export function AnimatedTimeline({ items }: AnimatedTimelineProps) {
               animate={{ scale: 1 }}
               transition={{ delay: index * 0.1 + 0.2, type: "spring", stiffness: 500 }}
               className={cn(
-                "w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shadow-md",
+                "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold",
                 item.completed
-                  ? "bg-gradient-to-br from-emerald-400 to-emerald-600 text-white"
-                  : "bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-600 text-muted-foreground"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground ring-1 ring-border"
               )}
             >
-              {item.completed ? "✓" : index + 1}
+              {item.completed ? <Check className="w-4 h-4" /> : index + 1}
             </motion.div>
             {index < items.length - 1 && (
               <motion.div
@@ -203,15 +204,13 @@ export function AnimatedTimeline({ items }: AnimatedTimelineProps) {
                 animate={{ scaleY: 1 }}
                 transition={{ delay: index * 0.1 + 0.3 }}
                 className={cn(
-                  "w-0.5 h-12 origin-top",
-                  item.completed
-                    ? "bg-gradient-to-b from-emerald-400 to-emerald-200 dark:to-emerald-800"
-                    : "bg-gradient-to-b from-gray-300 to-gray-200 dark:from-gray-600 dark:to-gray-700"
+                  "w-px h-12 origin-top",
+                  item.completed ? "bg-primary/40" : "bg-border"
                 )}
               />
             )}
           </div>
-          <div className="pt-1.5 pb-6">
+          <div className="pt-1 pb-6">
             <h4 className="font-semibold text-sm">{item.status}</h4>
             <p className="text-sm text-muted-foreground">{item.description}</p>
             <p className="text-xs text-muted-foreground/70 mt-1">{item.timestamp}</p>
@@ -227,9 +226,9 @@ export function AnimatedTimeline({ items }: AnimatedTimelineProps) {
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
+      exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
     >
       {children}
@@ -249,15 +248,6 @@ interface StatCardProps {
 
 export function StatCard({ title, value, icon, trend, gradient }: StatCardProps) {
   return (
-    <TiltCard>
-      <BentoCard
-        title={title}
-        value={value}
-        icon={icon}
-        trend={trend}
-        gradient={gradient}
-      />
-    </TiltCard>
+    <BentoCard title={title} value={value} icon={icon} trend={trend} gradient={gradient} />
   );
 }
-

@@ -74,9 +74,9 @@ export default function ShopPage() {
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-bold mb-4"
+              className="text-3xl md:text-4xl font-extrabold mb-3"
             >
-              Explore <span className="mart-gradient-text">Products</span>
+              Explore <span className="mart-gradient-text">products</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -161,9 +161,9 @@ export default function ShopPage() {
                       transition={{ delay: i * 0.05 }}
                     >
                       <TiltCard>
-                        <div className="rounded-2xl border bg-card overflow-hidden hover:shadow-xl transition-shadow duration-300 group">
+                        <div className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-md hover:border-primary/20 transition-all duration-300 group">
                           {/* Image */}
-                          <div className="relative h-48 bg-gradient-to-br from-muted to-muted/50 overflow-hidden">
+                          <div className="relative h-48 bg-muted overflow-hidden">
                             {product.image ? (
                               <img
                                 src={product.image as string}
@@ -176,8 +176,8 @@ export default function ShopPage() {
                               </div>
                             )}
                             {Boolean(product.discountPrice) && (
-                              <Badge className="absolute top-3 right-3 bg-red-500">
-                                SALE
+                              <Badge className="absolute top-3 right-3 bg-rose-600 text-white shadow-sm">
+                                Sale
                               </Badge>
                             )}
                           </div>
@@ -221,7 +221,7 @@ export default function ShopPage() {
                                   per {product.unitValue as number}{product.unit as string}
                                 </span>
                               </div>
-                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${(product.stock as number) > 0 ? "bg-emerald-500/10 text-emerald-600" : "bg-red-500/10 text-red-600"}`}>
+                              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${(product.stock as number) > 0 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-rose-500/10 text-rose-600 dark:text-rose-400"}`}>
                                 {(product.stock as number) > 0 ? `${product.stock} available` : "Out of stock"}
                               </span>
                             </div>
@@ -261,10 +261,11 @@ export default function ShopPage() {
                 >
                   <Button
                     onClick={handleSeeMore}
+                    variant="outline"
                     size="lg"
-                    className="px-12 h-14 text-lg font-bold rounded-full bg-gradient-to-r mart-gradient-bg text-white shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 transition-all"
+                    className="rounded-full px-10"
                   >
-                    Load More Products <ArrowRight className="w-5 h-5 ml-2" />
+                    Load more products <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </motion.div>
               )}
